@@ -145,11 +145,6 @@ export function AppearanceSettings({
             </Select>
           </label>
         </div>
-        <p className="hint">
-          Accents highlight controls; task colors keep their meaning. Windows
-          reduced-motion preferences take priority without changing your
-          selection.
-        </p>
         {system?.animations_enabled === false && (
           <p className="hint">
             Windows animations are off. Your saved animation preference is

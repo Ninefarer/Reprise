@@ -1035,7 +1035,6 @@ function Application({
           </div>
           {t.description && <p className="task-excerpt">{t.description}</p>}
           <div className="task-meta">
-            {t.project && <span>{t.project}</span>}
             {t.review_at !== null && (
               <span className="queue-indicator" data-status="Resurfaced">
                 Resurfaced · {t.review_reason} · {date(t.review_at)}
@@ -1142,7 +1141,7 @@ function Application({
       <div className="empty" data-status={taskCategory(view)}>
         <Icon name={view} />
         <h3>{query ? "No matching tasks." : "No tasks here yet."}</h3>
-        <p>{query ? "Try another title, note, project, or tag." : text}</p>
+        <p>{query ? "Try another title, note, or tag." : text}</p>
       </div>
     );
   }

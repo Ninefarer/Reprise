@@ -24,7 +24,7 @@ const original: Task = {
   due_at: null,
   wake_at: null,
   completed_at: null,
-  project: "",
+  project: "Legacy project",
   tags: "existing, personal",
   recurrence: "",
   reason: "",
@@ -69,13 +69,12 @@ it.each([
     await user.type(screen.getByLabelText("Title"), "Edited title");
     await user.clear(screen.getByLabelText("Notes"));
     await user.type(screen.getByLabelText("Notes"), "Keep these notes");
-    await user.type(screen.getByLabelText("Project"), "Personal");
     await user.click(screen.getByRole("button", { name }));
     expect(onTransition).toHaveBeenCalledWith(
       expect.objectContaining({
         title: "Edited title",
         description: "Keep these notes",
-        project: "Personal",
+        project: original.project,
         tags: "existing, personal",
         updated_at: 200,
       }),
@@ -108,7 +107,7 @@ it("keeps edited values available when a transition is rejected", async () => {
   expect(screen.getByRole("alert").textContent).toContain("changed elsewhere");
 });
 
-it("removes tag editing while preserving existing tags when saving", async () => {
+it("keeps legacy project and tag values when saving", async () => {
   const user = userEvent.setup();
   const onSave = vi.fn(async () => true);
   render(
@@ -122,9 +121,9 @@ it("removes tag editing while preserving existing tags when saving", async () =>
     />,
   );
   expect(screen.queryByLabelText("Tags")).toBeNull();
-  await user.type(screen.getByLabelText("Project"), "Personal");
+  expect(screen.queryByLabelText("Project")).toBeNull();
   await user.click(screen.getByRole("button", { name: "Save changes" }));
   expect(onSave).toHaveBeenCalledWith(
-    expect.objectContaining({ project: "Personal", tags: original.tags }),
+    expect.objectContaining({ project: original.project, tags: original.tags }),
   );
 });

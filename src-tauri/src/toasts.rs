@@ -96,8 +96,6 @@ fn content_at(notices: &[Notice], tasks: &[Task], now: i64) -> Content {
                 let detail = task.and_then(|t| {
                     if n.category == "Waiting" && !t.reason.trim().is_empty() {
                         Some(format!("Waiting on {}", clean(&t.reason, 70)))
-                    } else if !t.project.trim().is_empty() {
-                        Some(clean(&t.project, 50))
                     } else {
                         None
                     }
@@ -179,9 +177,6 @@ fn content_at(notices: &[Notice], tasks: &[Task], now: i64) -> Content {
     if let Some(t) = task {
         if n.category == "Waiting" && !t.reason.trim().is_empty() {
             body.push_str(&format!(" Waiting on: {}.", clean(&t.reason, 100)));
-        }
-        if !t.project.trim().is_empty() {
-            body.push_str(&format!(" Project: {}.", clean(&t.project, 70)));
         }
         if t.priority == 3 {
             body.push_str(" High priority.");
@@ -432,7 +427,7 @@ mod tests {
         assert!(!v.body.contains("needs attention"));
     }
     #[test]
-    fn reminder_context_changes_with_deadline_project_priority_and_dependency() {
+    fn reminder_context_uses_deadline_priority_and_dependency() {
         let mut t = Task::new("Review the garden plan".into(), 100);
         t.id = "task".into();
         t.project = "Garden".into();
@@ -441,7 +436,7 @@ mod tests {
         t.due_at = Some(200);
         let waiting = content_at(&[notice("Waiting")], std::slice::from_ref(&t), 100);
         assert!(waiting.body.contains("Permit approval"));
-        assert!(waiting.body.contains("Project: Garden"));
+        assert!(!waiting.body.contains("Project: Garden"));
         assert!(waiting.body.contains("High priority"));
         assert!(waiting.body.contains("Due:"));
         let due = content_at(&[notice("Deadline")], std::slice::from_ref(&t), 100);

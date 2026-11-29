@@ -96,17 +96,15 @@ describe("navigation and review membership", () => {
     expect(commandDestinations).toContain("Settings");
     expect(commandDestinations).toContain("Notification History");
   });
-  it("searches notes, project and tags", () => {
-    expect(
-      matches(
-        task("title", "Inbox", {
-          project: "Studio",
-          tags: "creative",
-          description: "a thought",
-        }),
-        "studio",
-      ),
-    ).toBe(true);
+  it("searches notes and tags without matching legacy project values", () => {
+    const entry = task("title", "Inbox", {
+      project: "Studio",
+      tags: "creative",
+      description: "a thought",
+    });
+    expect(matches(entry, "thought")).toBe(true);
+    expect(matches(entry, "creative")).toBe(true);
+    expect(matches(entry, "studio")).toBe(false);
     expect(matches(task("title", "Inbox"), "missing")).toBe(false);
   });
   it("shows due timers accurately", () => {
