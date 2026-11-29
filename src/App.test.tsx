@@ -1866,38 +1866,25 @@ describe("Quick Capture regression", () => {
       screen.getByRole("textbox", { name: "Capture a task" }),
       "   ",
     );
-    await user.click(screen.getByRole("button", { name: "Send to..." }));
+    await user.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByRole("alert").textContent).toBe("Enter a task title.");
     expect(mocks.invoke.mock.calls.some(([cmd]) => cmd === "capture")).toBe(
       false,
     );
   });
-  it("holds Send to to choose a destination without submitting to Inbox", async () => {
+  it("saves directly to Inbox from the Quick Capture button", async () => {
     const user = userEvent.setup();
     render(<App captureMode />);
     await user.type(
       screen.getByRole("textbox", { name: "Capture a task" }),
-      "Route me",
+      "Capture to Inbox",
     );
-    const send = screen.getByRole("button", { name: "Send to..." });
-    await user.hover(send);
-    expect((await screen.findByRole("tooltip")).textContent).toBe(
-      "Hold for options.",
-    );
-    fireEvent.pointerDown(send, { button: 0, pointerType: "mouse" });
-    const chooser = await screen.findByRole("dialog", {
-      name: "Capture destination",
-    });
-    fireEvent.pointerUp(send);
-    fireEvent.click(send);
-    expect(mocks.invoke.mock.calls.some(([cmd]) => cmd === "capture")).toBe(
-      false,
-    );
-    await user.click(within(chooser).getByRole("button", { name: "Current" }));
+    const save = screen.getByRole("button", { name: "Save" });
+    expect(save.hasAttribute("aria-haspopup")).toBe(false);
+    await user.click(save);
     await waitFor(() =>
       expect(mocks.invoke).toHaveBeenCalledWith("capture", {
-        title: "Route me",
-        destination: "DoNow",
+        title: "Capture to Inbox",
       }),
     );
     await waitFor(() => expect(mocks.hide).toHaveBeenCalled());

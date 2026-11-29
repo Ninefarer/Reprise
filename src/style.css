@@ -801,7 +801,7 @@ legend {
 .quick .capture input {
   padding: 8px 10px;
 }
-.quick .capture > .capture-route > .primary {
+.quick .capture button {
   min-width: 64px;
 }
 .quick .capture-validation {

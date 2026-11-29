@@ -192,6 +192,38 @@ const taskEditorCleanup: ReleaseSection[] = [
 ];
 export const releases: Release[] = [
   {
+    version: "4.0.5",
+    date: "2026-11-29",
+    title: "Compact Quick Capture",
+    sections: [
+      {
+        heading: "CHANGES",
+        accent: "little",
+        entries: [
+          {
+            text: "Quick Capture is compact again. Click Save or press Enter to add a task directly to Inbox.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    version: "4.0.5-nightly.20261129.1",
+    date: "2026-11-29",
+    title: "Compact Quick Capture",
+    sections: [
+      {
+        heading: "CHANGES",
+        accent: "little",
+        entries: [
+          {
+            text: "Quick Capture is compact again. Click Save or press Enter to add a task directly to Inbox.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     version: "4.0.4",
     date: "2026-11-28",
     title: "Quick Capture layout",
