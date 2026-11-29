@@ -23,9 +23,7 @@ export function CaptureDestination({
   valid,
   busy,
   onChoose,
-  quick = false,
 }: {
-  quick?: boolean;
   valid: boolean;
   busy: boolean;
   onChoose: (route: CaptureRoute) => void;
@@ -155,14 +153,13 @@ export function CaptureDestination({
           }
         }}
       >
-        {busy ? "Saving..." : quick ? "Send to..." : "Add to Inbox"}{" "}
+        {busy ? "Saving..." : "Add to Inbox"}{" "}
         <span aria-hidden="true">&crarr;</span>
       </button>
       {visible && (
         <div
           ref={panel}
           className="capture-destinations"
-          data-choosing-destination={!details || undefined}
           role="dialog"
           aria-label="Capture destination"
         >
@@ -208,7 +205,6 @@ export function CaptureDestination({
                         ? "Return time"
                         : "Follow-up time"
                   }
-                  inlinePicker={quick}
                   type="datetime-local"
                   required={details !== "Waiting"}
                   min={

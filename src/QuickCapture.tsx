@@ -95,7 +95,7 @@ export function QuickCapture({
     const resize = () => {
       const height = Math.max(
         96,
-        Math.min(520, Math.ceil(root.current?.offsetHeight ?? 0)),
+        Math.min(360, Math.ceil(root.current?.offsetHeight ?? 0)),
       );
       if (height === lastHeight) return;
       lastHeight = height;
