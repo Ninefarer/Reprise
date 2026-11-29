@@ -192,6 +192,38 @@ const taskEditorCleanup: ReleaseSection[] = [
 ];
 export const releases: Release[] = [
   {
+    version: "4.0.6",
+    date: "2026-11-29",
+    title: "Task editor and settings cleanup",
+    sections: [
+      {
+        heading: "CHANGES",
+        accent: "little",
+        entries: [
+          {
+            text: "Use Notes for task context. Removed the separate Project field, extra helper text, and the Inbox Auto-Settle preview button.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    version: "4.0.6-nightly.20261129.1",
+    date: "2026-11-29",
+    title: "Task editor and settings cleanup",
+    sections: [
+      {
+        heading: "CHANGES",
+        accent: "little",
+        entries: [
+          {
+            text: "Use Notes for task context. Removed the separate Project field, extra helper text, and the Inbox Auto-Settle preview button.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     version: "4.0.5",
     date: "2026-11-29",
     title: "Compact Quick Capture",

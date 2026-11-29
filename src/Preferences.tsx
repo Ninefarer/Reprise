@@ -1,4 +1,3 @@
-import { invoke } from "@tauri-apps/api/core";
 import { ShortcutRecorder } from "./ShortcutRecorder";
 import { BackupSettings } from "./BackupSettings";
 import { DateTimeField } from "./DateTimeField";
@@ -71,8 +70,6 @@ export function Preferences({
   onEditor?: (editor: SettingsEditor | null) => void;
 }) {
   const [section, setSection] = useState<Section>("Profile");
-  const [autoSettlePreview, setAutoSettlePreview] = useState("");
-  const [previewingAutoSettle, setPreviewingAutoSettle] = useState(false);
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
   const [draft, setDraft] = useState(settings),
     [saved, setSaved] = useState(false),
@@ -384,35 +381,6 @@ export function Preferences({
                 <option value={7}>7 days</option>
               </Select>
             </label>
-            <p>
-              Edited tasks and tasks with dates or reminders stay in Inbox.
-              Changing the setting gives eligible tasks the full waiting period.
-              Auto-settled tasks stay in Settled until you resume them.
-            </p>
-            <button
-              type="button"
-              disabled={previewingAutoSettle}
-              onClick={async () => {
-                setPreviewingAutoSettle(true);
-                try {
-                  const count = await invoke<number>("auto_settle_preview");
-                  setAutoSettlePreview(
-                    count === 0
-                      ? "No Inbox tasks currently qualify."
-                      : `${count} Inbox ${count === 1 ? "task currently qualifies" : "tasks currently qualify"} before the waiting period is applied.`,
-                  );
-                } catch (error) {
-                  setAutoSettlePreview(String(error));
-                } finally {
-                  setPreviewingAutoSettle(false);
-                }
-              }}
-            >
-              Preview eligible tasks
-            </button>
-            <p role="status" hidden={!autoSettlePreview}>
-              {autoSettlePreview}
-            </p>
           </section>
           <section className="settings-section">
             <h2>Notifications and background behavior</h2>

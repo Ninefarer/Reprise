@@ -27,7 +27,6 @@ const editFields = {
   description: "description",
   priority: "priority",
   energy: "energy",
-  project: "project",
   tags: "tags",
   scheduled_at: "scheduled date",
   due_at: "deadline",

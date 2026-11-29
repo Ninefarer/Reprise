@@ -79,9 +79,6 @@ export function BackupSettings() {
   return (
     <section className="settings-section">
       <h2>Backup and restore</h2>
-      <p>
-        Local backups are saved in the backups folder inside Reprise app data.
-      </p>
       <button
         type="button"
         disabled={busy}

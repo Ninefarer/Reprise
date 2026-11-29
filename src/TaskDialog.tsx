@@ -171,7 +171,6 @@ export function TaskDialog({
       role="group"
       aria-label={editing ? undefined : "Save and change task status"}
       aria-labelledby={editing ? "edit-task-transitions" : undefined}
-      aria-describedby={editing ? undefined : "task-transition-help"}
     >
       <button
         type="button"
@@ -336,16 +335,7 @@ export function TaskDialog({
           </label>
         </>
       )}
-      {!editing && (
-        <>
-          <p className="hint" id="task-transition-help">
-            These actions save your edits and change the task status. Start now
-            moves it to Current; Settle pauses it using your saved return
-            preference; Finish marks it complete.
-          </p>
-          {transitions}
-        </>
-      )}
+      {!editing && transitions}
     </fieldset>
   );
   const writingFields = (
@@ -369,16 +359,6 @@ export function TaskDialog({
         />
       </label>
     </>
-  );
-  const project = (
-    <label>
-      Project
-      <input
-        value={draft.project}
-        onChange={(e) => set("project", e.target.value)}
-        aria-describedby={editing ? undefined : "task-project-help"}
-      />
-    </label>
   );
   const deleteButton = (
     <button type="button" className="danger" disabled={busy} onClick={onDelete}>
@@ -449,10 +429,7 @@ export function TaskDialog({
                 </p>
               )}
               <div className="task-edit-columns">
-                <div className="task-edit-writing">
-                  {writingFields}
-                  {project}
-                </div>
+                <div className="task-edit-writing">{writingFields}</div>
                 {planning}
               </div>
               <div className="task-edit-status-actions">
@@ -473,10 +450,6 @@ export function TaskDialog({
             )}
             {writingFields}
             {planning}
-            {project}
-            <p className="hint" id="task-project-help">
-              Optional. Shown on the task card and included in search.
-            </p>
             {footer}
             {details}
           </>

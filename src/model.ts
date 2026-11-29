@@ -227,7 +227,7 @@ export function tasksForView(tasks: Task[], view: View, now: number): Task[] {
   );
 }
 export const matches = (t: Task, q: string) =>
-  `${t.title} ${t.description} ${t.project} ${t.tags}`
+  `${t.title} ${t.description} ${t.tags}`
     .toLowerCase()
     .includes(q.trim().toLowerCase());
 export function remaining(at: number | null, now: number) {
